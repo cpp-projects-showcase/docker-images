@@ -10,8 +10,8 @@ LABEL version="0.1"
 
 # https://docs.docker.com/reference/dockerfile/#understand-how-arg-and-from-interact
 ## https://www.python.org/downloads/source/
-ARG PY313_VERSION="3.13.13"
-ARG PY314_VERSION="3.14.4"
+ARG PY313_VERSION="3.13.14"
+ARG PY314_VERSION="3.14.6"
 
 # Docker build time environment variables
 ENV container="docker"
@@ -43,16 +43,11 @@ RUN dnf -y upgrade && \
 	mpich-devel openmpi-devel \
 	readline-devel sqlite-devel \
 	mariadb-connector-c-devel soci-mysql-devel soci-sqlite3-devel
+# dnf -y install python3-mod_wsgi R-devel
 RUN dnf -y install libicu-devel protobuf-devel protobuf-compiler \
-	python3-mod_wsgi \
 	python3 python3-devel \
-	python3.9 \
-	python3.10 python3.10-devel \
-	python3.11 python3.11-devel \
-	python3.12 python3.12-devel \
 	python3.13 python3.13-devel \
 	geos-devel \
-	R-devel \
 	rubygem-rake \
 	jq
 RUN dnf -y clean all
