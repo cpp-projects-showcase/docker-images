@@ -10,7 +10,6 @@ LABEL version="0.1"
 
 # https://docs.docker.com/reference/dockerfile/#understand-how-arg-and-from-interact
 ## https://www.python.org/downloads/source/
-ARG PY312_VERSION="3.12.13"
 ARG PY313_VERSION="3.13.13"
 ARG PY314_VERSION="3.14.4"
 
@@ -21,7 +20,6 @@ ENV LANGUAGE="en_US:en"
 ENV LANG="en_US.UTF-8"
 ENV LC_ALL="$LANG"
 # Python
-ENV PY312_VERSION="$PY312_VERSION"
 ENV PY313_VERSION="$PY313_VERSION"
 ENV PY314_VERSION="$PY314_VERSION"
 
@@ -36,7 +34,7 @@ ADD resources/bashrc /root/.bashrc
 
 # Basic, C++ and Python packages
 RUN dnf -y upgrade && \
-	dnf -y install less htop net-tools bind-utils which sudo man vim \
+	dnf -y install less htop net-tools bind-utils which sudo \
 	git-all wget curl file bash-completion keyutils awk \
 	zlib-devel bzip2-devel gzip tar patch rpmconf yum-utils \
 	langtable gcc gcc-c++ cmake cmake3 m4 cppunit-devel \
@@ -54,11 +52,9 @@ RUN dnf -y install libicu-devel protobuf-devel protobuf-compiler \
 	python3.12 python3.12-devel \
 	python3.13 python3.13-devel \
 	geos-devel \
-	graphviz ghostscript doxygen \
 	R-devel \
 	rubygem-rake \
 	jq
-RUN dnf -y install "tex(latex)" texlive-epstopdf-bin
 RUN dnf -y clean all
 
 # yq, the YAML CLI utility like jq, for YAML (https://github.com/mikefarah/yq)

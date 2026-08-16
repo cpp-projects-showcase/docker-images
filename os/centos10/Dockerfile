@@ -16,7 +16,6 @@ LABEL version="0.1"
 
 # https://docs.docker.com/reference/dockerfile/#understand-how-arg-and-from-interact
 ## https://www.python.org/downloads/source/
-ARG PY312_VERSION="3.12.13"
 ARG PY313_VERSION="3.13.13"
 ARG PY314_VERSION="3.14.4"
 
@@ -26,7 +25,6 @@ ENV HOME="/home/build"
 ENV LANGUAGE="en_US:en"
 ENV LANG="en_US.UTF-8"
 ENV LC_ALL="$LANG"
-ENV PY312_VERSION="$PY312_VERSION"
 ENV PY313_VERSION="$PY313_VERSION"
 ENV PY314_VERSION="$PY314_VERSION"
 
@@ -56,7 +54,7 @@ ADD resources/bashrc /root/.bashrc
 
 # Basic, C++ and Python packages
 RUN dnf -y install curl-minimal
-RUN dnf -y install less htop net-tools bind-utils which sudo man vim \
+RUN dnf -y install less htop net-tools bind-utils which sudo \
 	git-all wget file bash-completion keyutils \
 	zlib-devel bzip2-devel xz-devel gzip tar patch rpmconf dnf-utils \
 	autoconf automake libtool \
@@ -75,11 +73,9 @@ RUN dnf -y install libicu-devel \
 	python python-devel \
 	python3-mod_wsgi \
 	geos-devel \
-	graphviz doxygen \
 	rake rubygem-rake \
 	jq
 # ghostscript
-RUN dnf -y install "tex(latex)" texlive-epstopdf-bin
 RUN dnf -y remove ruby-default-gems || \
 	echo "ruby-default-gems was not installed. Good enough"
 RUN dnf -y clean all
@@ -126,11 +122,6 @@ WORKDIR $HOME
 RUN mkdir -p /tmp/TO_BE_REMOVED
 
 ENV PATH="$HOME/.pyenv/bin:$HOME/.pyenv/shims:$PATH"
-# Python 3.12
-RUN pyenv install $PY312_VERSION && \
-    pyenv global $PY312_VERSION && \
-    pip install -U pip
-RUN pyenv global system || echo "No default system version of Python. Sticking to $PY312_VERSION"
 # Python 3.13
 RUN pyenv install $PY313_VERSION && \
     pyenv global $PY313_VERSION && \
