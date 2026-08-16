@@ -62,11 +62,6 @@ jobs:
       # https://github.com/actions/checkout
       - name: Checkout
         uses: actions/checkout@v7
-
-      # Disable AppArmor unprivileged user namespace restriction for BuildKit/QEMU on ubuntu-latest
-      - name: Disable AppArmor
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-
       # https://github.com/docker/setup-qemu-action
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
