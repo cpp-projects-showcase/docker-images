@@ -103,7 +103,7 @@ RUN SOCI_JSON=$(curl -Ls https://api.github.com/repos/SOCI/soci/tags) && \
 	tar zxf soci-${SOCI_VER}.tar.gz && rm -f soci-${SOCI_VER}.tar.gz && \
 	cd soci-${SOCI_VER} && mkdir -p build && cd build && \
 	cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
-	  -DSOCI_TESTS=OFF .. && \
+	  -DSOCI_TESTS=OFF -DSOCI_FMT_BUILTIN=ON .. && \
     make install
 
 # Create the `build` user (for the development activities)
