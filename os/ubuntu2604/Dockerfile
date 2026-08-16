@@ -47,11 +47,11 @@ RUN dpkg-reconfigure -f noninteractive tzdata
 # Basic, C++ and Python packages
 RUN apt-get -qq update && \
     apt-get -y install procps less htop screen \
-	git keychain gettext-base gawk \
-	bash-completion vim-nox emacs-nox apt-utils keyutils ftp \
+	git keychain gettext-base \
+	bash-completion apt-utils keyutils \
 	zlib1g-dev libbz2-dev \
 	lsb-release libgmp-dev \
-	gcc g++ cppcheck clang cmake manpages patch pkg-config \
+	gcc g++ cppcheck clang cmake patch pkg-config \
 	m4 autoconf automake libtool libltdl-dev build-essential \
 	flex bison libfmt-dev \
 	libboost-all-dev libxapian-dev \
@@ -67,13 +67,11 @@ RUN apt-get -y install libmpich-dev libopenmpi-dev \
 	python3 libpython3-dev \
 	python3-django libapache2-mod-wsgi-py3 \
 	libgeos++-dev \
-	doxygen ghostscript texlive-latex-recommended \
 	r-base r-base-dev \
 	rake \
 	jq
 
 # Cleaning
-RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # yq, the YAML CLI utility like jq, for YAML (https://github.com/mikefarah/yq)
 RUN YQ_VER=$(curl -Ls https://api.github.com/repos/mikefarah/yq/releases/latest | grep 'tag_name' | cut -d'v' -f2,2 | cut -d'"' -f1,1) && \

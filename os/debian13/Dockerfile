@@ -47,11 +47,11 @@ RUN dpkg-reconfigure -f noninteractive tzdata
 # Basic, C++ and Python packages
 RUN apt-get -qq update
 RUN	apt-get -y install procps less htop screen
-RUN	apt-get -y install git keychain gettext-base gawk
-RUN	apt-get -y install bash-completion vim-nox emacs-nox apt-utils keyutils
-RUN	apt-get -y install ftp zlib1g-dev libbz2-dev checkinstall
+RUN	apt-get -y install git keychain gettext-base 
+RUN	apt-get -y install bash-completion apt-utils keyutils
+RUN	apt-get -y install zlib1g-dev libbz2-dev checkinstall
 RUN	apt-get -y install lsb-release libgmp-dev
-RUN	apt-get -y install gcc g++ cppcheck clang cmake manpages patch pkg-config
+RUN	apt-get -y install gcc g++ cppcheck clang cmake patch pkg-config
 RUN	apt-get -y install m4 autoconf automake libtool libltdl-dev build-essential
 RUN	apt-get -y install flex bison libfmt-dev
 RUN	apt-get -y install libboost-all-dev libxapian-dev
@@ -65,12 +65,11 @@ RUN	apt-get -y install postgresql-client libpqxx-dev
 RUN	apt-get -y install libicu-dev libprotobuf-dev protobuf-compiler
 RUN	apt-get -y install python3 libpython3-dev python3-django
 RUN	apt-get -y install libapache2-mod-wsgi-py3
-RUN	apt-get -y install doxygen ghostscript texlive-latex-recommended
 RUN	apt-get -y install r-base r-base-dev rake
 RUN	apt-get -y install jq libgeos++-dev
+RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Cleaning
-RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # yq, the YAML CLI utility like jq, for YAML (https://github.com/mikefarah/yq)
 RUN YQ_VER=$(curl -Ls https://api.github.com/repos/mikefarah/yq/releases/latest | grep 'tag_name' | cut -d'v' -f2,2 | cut -d'"' -f1,1) && \

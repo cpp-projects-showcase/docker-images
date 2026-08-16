@@ -47,11 +47,11 @@ RUN dpkg-reconfigure -f noninteractive tzdata
 # Basic, C++ and Python packages
 RUN apt-get -qq update
 RUN apt-get -y install procps less htop screen
-RUN apt-get -y install git keychain gettext-base gawk
-RUN apt-get -y install bash-completion vim-nox emacs-nox apt-utils keyutils ftp
+RUN apt-get -y install git keychain gettext-base 
+RUN apt-get -y install bash-completion apt-utils keyutils 
 RUN apt-get -y install zlib1g-dev libbz2-dev
 RUN apt-get -y install lsb-release libgmp-dev
-RUN apt-get -y install gcc g++ cppcheck clang manpages patch pkg-config
+RUN apt-get -y install gcc g++ cppcheck clang patch pkg-config
 RUN apt-get -y install m4 autoconf automake libtool libltdl-dev build-essential
 RUN apt-get -y install flex bison
 RUN apt-get -y install libfmt-dev
@@ -68,12 +68,11 @@ RUN apt-get -y install libicu-dev libprotobuf-dev protobuf-compiler
 RUN apt-get -y install python3 libpython3-dev
 RUN apt-get -y install python3-django libapache2-mod-wsgi-py3
 RUN apt-get -y install libgeos++-dev
-RUN apt-get -y install doxygen ghostscript texlive-latex-recommended
 RUN apt-get -y install r-base r-base-dev rake
 RUN apt-get -y install jq
+RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Cleaning
-RUN apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # CMake (for Ubuntu LTS: https://apt.kitware.com/)
 RUN curl -kL https://apt.kitware.com/keys/kitware-archive-latest.asc | \
