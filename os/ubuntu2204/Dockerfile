@@ -98,9 +98,7 @@ RUN SOCI_JSON=$(curl -Ls https://api.github.com/repos/SOCI/soci/tags) && \
       echo "Warning: Could not determine SOCI version from GitHub, using default one (${DEF_SOCI_VER})"; \
       SOCI_VER="${DEF_SOCI_VER}"; \
     fi && \
-	curl -Ls "https://github.com/SOCI/soci/archive/refs/tags/v${SOCI_VER}.tar.gz" \
-	  -o /opt/soci/soci-${SOCI_VER}.tar.gz && cd /opt/soci && \
-	tar zxf soci-${SOCI_VER}.tar.gz && rm -f soci-${SOCI_VER}.tar.gz && \
+	cd /opt/soci && git clone --depth 1 -b v${SOCI_VER} --recurse-submodules https://github.com/SOCI/soci.git soci-${SOCI_VER} && \
 	cd soci-${SOCI_VER} && mkdir -p build && cd build && \
 	cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release \
 	  -DSOCI_TESTS=OFF -DSOCI_FMT_BUILTIN=ON .. && \
