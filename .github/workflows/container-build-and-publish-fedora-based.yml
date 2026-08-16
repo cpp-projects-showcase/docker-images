@@ -52,7 +52,7 @@ jobs:
     strategy:
       matrix:
         # List of base OSes, based on RPM packages
-        os_img: [fedora42, fedora43]
+        os_img: [fedora43, fedora44]
 
     # https://github.com/cpp-projects-showcase/docker-images/settings/environments/4430897264/edit
     environment: docker-hub
