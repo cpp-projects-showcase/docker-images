@@ -86,7 +86,7 @@ RUN YQ_VER=$(curl -Ls https://api.github.com/repos/mikefarah/yq/releases/latest 
 # SOCI (https://github.com/SOCI/soci)
 RUN mkdir -p /opt/soci
 RUN SOCI_JSON=$(curl -Ls https://api.github.com/repos/SOCI/soci/tags) && \
-    SOCI_VER=$(echo "$SOCI_JSON" | jq -e -r '.[].name' | grep "^v" | sort -r | head -1 | cut -d'v' -f2,2) && \
+    SOCI_VER=$(echo "$SOCI_JSON" | jq -r ".[].name" 2>/dev/null | grep "^v" | sort -r | head -1 | cut -d"v" -f2,2 || true); \
     if [ -z "${SOCI_VER}" ]; then \
       echo "Warning: Could not determine SOCI version from GitHub, using default one (${DEF_SOCI_VER})"; \
       SOCI_VER="${DEF_SOCI_VER}"; \
