@@ -25,7 +25,7 @@ ENV PY312_VERSION="$PY312_VERSION"
 ENV PY313_VERSION="$PY313_VERSION"
 ENV PY314_VERSION="$PY314_VERSION"
 # SOCI (https://github.com/SOCI/soci)
-ENV DEF_SOCI_VER="4.1.4"
+ENV DEF_SOCI_VER="4.0.3"
 
 # Update the system
 RUN echo "Europe/Paris" > /etc/timezone
@@ -94,7 +94,7 @@ RUN YQ_VER=$(curl -Ls https://api.github.com/repos/mikefarah/yq/releases/latest 
 # SOCI (https://github.com/SOCI/soci)
 RUN mkdir -p /opt/soci
 RUN SOCI_JSON=$(curl -Ls https://api.github.com/repos/SOCI/soci/tags) && \
-    SOCI_VER=$(echo "$SOCI_JSON" | jq -e -r '.[].name' | grep "^v" | sort -r | head -1 | cut -d'v' -f2,2) && \
+    SOCI_VER=$(echo "$SOCI_JSON" | jq -e -r '.[].name' | grep "^v4\.0\." | sort -V -r | head -1 | cut -d'v' -f2,2) && \
     if [ -z "${SOCI_VER}" ]; then \
       echo "Warning: Could not determine SOCI version from GitHub, using default one (${DEF_SOCI_VER})"; \
       SOCI_VER="${DEF_SOCI_VER}"; \
