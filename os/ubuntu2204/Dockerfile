@@ -27,9 +27,9 @@ ENV DEF_SOCI_VER="4.1.4"
 
 # Update the system
 RUN echo "Europe/Paris" > /etc/timezone
-RUN echo 'APT::Get::Assume-Yes "true";' > /etc/apt/apt.conf.d/90-yes
-RUN apt-get -qq update
-RUN DEBIAN_FRONTEND=noninteractive apt-get -y install --no-install-recommends \
+RUN printf '%s\n' 'APT::Get::Assume-Yes "true";' 'APT::Update::Error-Mode "any";' 'Acquire::Retries "3";' > /etc/apt/apt.conf.d/90-yes
+RUN apt-get -qq update && \
+	DEBIAN_FRONTEND=noninteractive apt-get -y install --no-install-recommends \
 	apt-utils apt-transport-https \
 	ca-certificates gpg locales tzdata sudo \
 	zip unzip gzip bzip2 xz-utils tar unrar p7zip-full \
